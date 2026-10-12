@@ -1,0 +1,48 @@
+{
+  "name": "lango-vscode",
+  "displayName": "Lango",
+  "description": "Language support for Lango files.",
+  "version": "0.1.0",
+  "publisher": "lango-project",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Linters"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:lango"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "lango",
+        "aliases": ["Lango", "lango"],
+        "extensions": [".lango"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "lango",
+        "scopeName": "source.lango",
+        "path": "./syntaxes/lango.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      { "command": "lango.build", "title": "Lango: Build" },
+      { "command": "lango.run", "title": "Lango: Run" },
+      { "command": "lango.test", "title": "Lango: Test" }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/**/*.test.cjs"
+  },
+  "dependencies": {
+    "@lango-project/lango-js": "file:../lango-js"
+  }
+}

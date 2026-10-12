@@ -1,0 +1,14 @@
+# Local dependencies and VS Code integration-test runtime
+node_modules/
+.vscode-test/
+
+# Packaged extension artifacts
+*.vsix
+
+# Package-manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS metadata
+.DS_Store

@@ -1,0 +1,29 @@
+{
+  "scopeName": "source.lango",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "match": "\\b(?:true|false|null)\\b", "name": "constant.language.lango" },
+    { "match": "@@?[A-Za-z_]\\w*", "name": "variable.other.property.lango" },
+    { "match": "\\$[A-Za-z_]\\w*", "name": "variable.other.decimal.lango" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [{ "match": "#.*$", "name": "comment.line.number-sign.lango" }]
+    },
+    "strings": {
+      "patterns": [
+        { "begin": "\"", "end": "\"", "name": "string.quoted.double.lango", "patterns": [{ "match": "\\\\.", "name": "constant.character.escape.lango" }] },
+        { "begin": "'", "end": "'", "name": "string.quoted.single.lango", "patterns": [{ "match": "\\\\.", "name": "constant.character.escape.lango" }] }
+      ]
+    },
+    "numbers": {
+      "patterns": [{ "match": "\\b(?:0x[0-9a-fA-F]+|\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\b", "name": "constant.numeric.lango" }]
+    },
+    "keywords": {
+      "patterns": [{ "match": "\\b(?:export|global|class|properties|methods|static|enum|return|if|else|switch|case|loop|while|until|for|as|break|continue|try|catch|finally|throw|capture|context|test|import|from|new|and|or|not)\\b", "name": "keyword.control.lango" }]
+    }
+  }
+}
