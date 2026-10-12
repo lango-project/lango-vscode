@@ -15,3 +15,6 @@ code .
 
 Press `F5` in VS Code to launch an Extension Development Host. Open a Lango
 application generated with `lango init` and use the Lango commands.
+
+Run the unit tests with `npm test`. `npm run package:vsix` creates an
+installable extension archive for local verification.
