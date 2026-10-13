@@ -5,8 +5,7 @@ formatting, and Build/Run/Test commands for Lango application projects.
 
 ## Development
 
-This initial workspace dependency points at `../lango-js` so both repositories
-can evolve together before the npm package is published.
+The extension uses the published `@lango-project/lango-js` compiler package.
 
 ```sh
 npm install

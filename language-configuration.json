@@ -7,5 +7,9 @@
     { "open": "{", "close": "}" },
     { "open": "\"", "close": "\"" },
     { "open": "'", "close": "'" }
-  ]
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(?:(?:if|for)\\b.*|else|switch(?:\\s+.*)?|case\\s+.*|loop(?:\\s+(?:while|until)\\s+.*)?|try|catch\\s+[A-Za-z_]\\w*|finally|class\\s+[A-Za-z_]\\w*(?:\\s*:\\s*[A-Za-z_]\\w*)?|test(?:\\s+\\\"[^\\\"]*\\\")?|return\\s+\\([^)]*\\)|[A-Za-z_]\\w*\\s*=\\s*\\([^)]*\\)|.*\\(\\([^)]*\\)$|.*,\\s*\\([^)]*\\)$|.*\\{\\s*)$",
+    "decreaseIndentPattern": "^\\s*(?:case\\b|catch\\b|finally\\b)"
+  }
 }

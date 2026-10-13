@@ -2,9 +2,10 @@
   "name": "lango-vscode",
   "displayName": "Lango",
   "description": "Language support for Lango files.",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "publisher": "lango-project",
   "private": true,
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/lango-project/lango-vscode.git"
@@ -25,8 +26,13 @@
     "languages": [
       {
         "id": "lango",
-        "aliases": ["Lango", "lango"],
-        "extensions": [".lango"],
+        "aliases": [
+          "Lango",
+          "lango"
+        ],
+        "extensions": [
+          ".lango"
+        ],
         "configuration": "./language-configuration.json"
       }
     ],
@@ -38,9 +44,18 @@
       }
     ],
     "commands": [
-      { "command": "lango.build", "title": "Lango: Build" },
-      { "command": "lango.run", "title": "Lango: Run" },
-      { "command": "lango.test", "title": "Lango: Test" }
+      {
+        "command": "lango.build",
+        "title": "Lango: Build"
+      },
+      {
+        "command": "lango.run",
+        "title": "Lango: Run"
+      },
+      {
+        "command": "lango.test",
+        "title": "Lango: Test"
+      }
     ]
   },
   "scripts": {
@@ -48,7 +63,7 @@
     "package:vsix": "vsce package"
   },
   "dependencies": {
-    "@lango-project/lango-js": "file:../lango-js"
+    "@lango-project/lango-js": "^0.1.0"
   },
   "devDependencies": {
     "@vscode/vsce": "^3.9.2"
