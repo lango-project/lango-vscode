@@ -2,28 +2,60 @@
   "scopeName": "source.lango",
   "patterns": [
     { "include": "#comments" },
+    { "include": "#imports" },
     { "include": "#strings" },
+    { "include": "#braces" },
     { "include": "#numbers" },
     { "include": "#keywords" },
     { "match": "\\b(?:true|false|null)\\b", "name": "constant.language.lango" },
-    { "match": "@@?[A-Za-z_]\\w*", "name": "variable.other.property.lango" },
+    { "match": "@@?\\$?[A-Za-z_]\\w*(?:-[A-Za-z_]\\w*)*", "name": "variable.other.property.lango" },
     { "match": "\\$[A-Za-z_]\\w*", "name": "variable.other.decimal.lango" }
   ],
   "repository": {
+    "imports": {
+      "patterns": [
+        {
+          "match": "^\\s*(import)\\s+(js)\\b",
+          "captures": {
+            "1": { "name": "keyword.control.import.lango" },
+            "2": { "name": "keyword.control.import.lango" }
+          }
+        }
+      ]
+    },
     "comments": {
       "patterns": [{ "match": "#.*$", "name": "comment.line.number-sign.lango" }]
     },
     "strings": {
       "patterns": [
-        { "begin": "\"", "end": "\"", "name": "string.quoted.double.lango", "patterns": [{ "match": "\\\\.", "name": "constant.character.escape.lango" }] },
-        { "begin": "'", "end": "'", "name": "string.quoted.single.lango", "patterns": [{ "match": "\\\\.", "name": "constant.character.escape.lango" }] }
+        { "begin": "\"\"\"", "end": "\"\"\"", "name": "string.quoted.multi.lango", "patterns": [{ "include": "#escapes" }, { "include": "#interpolation" }] },
+        { "begin": "\"", "end": "\"", "name": "string.quoted.double.lango", "patterns": [{ "include": "#escapes" }, { "include": "#interpolation" }] },
+        { "begin": "'", "end": "'", "name": "string.quoted.single.lango", "patterns": [{ "include": "#escapes" }, { "include": "#interpolation" }] }
       ]
+    },
+    "escapes": {
+      "match": "\\\\.",
+      "name": "constant.character.escape.lango"
+    },
+    "interpolation": {
+      "begin": "\\$\\{",
+      "end": "\\}",
+      "beginCaptures": { "0": { "name": "punctuation.section.interpolation.begin.lango" } },
+      "endCaptures": { "0": { "name": "punctuation.section.interpolation.end.lango" } },
+      "contentName": "meta.embedded.expression.lango",
+      "patterns": [{ "include": "$self" }]
+    },
+    "braces": {
+      "begin": "\\{",
+      "end": "\\}",
+      "name": "meta.mapping.lango",
+      "patterns": [{ "include": "$self" }]
     },
     "numbers": {
       "patterns": [{ "match": "\\b(?:0x[0-9a-fA-F]+|\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\b", "name": "constant.numeric.lango" }]
     },
     "keywords": {
-      "patterns": [{ "match": "\\b(?:export|global|class|properties|methods|static|enum|return|if|else|switch|case|loop|while|until|for|as|break|continue|try|catch|finally|throw|capture|context|test|import|from|new|and|or|not)\\b", "name": "keyword.control.lango" }]
+      "patterns": [{ "match": "\\b(?:export|global|class|properties|methods|static|enum|return|if|else|switch|case|loop|while|until|for|as|alias|break|continue|try|catch|finally|throw|capture|context|test|assert|import|from|new|and|or|not|in)\\b", "name": "keyword.control.lango" }]
     }
   }
 }
