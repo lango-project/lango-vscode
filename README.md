@@ -3,6 +3,11 @@
 Provides `.lango` syntax highlighting, compiler diagnostics, document
 formatting, and Build/Run/Test commands for Lango application projects.
 
+Supports constructor signatures such as `class Counter(initial)` and Promise
+`chain` blocks. Put each `then(...)`, `catch(...)`, and `finally` clause on its
+own line, two spaces inside the `chain` line; callback bodies use two more spaces.
+The bundled compiler handles diagnostics and formatting for these forms.
+
 ## Development
 
 The extension uses the published `@lango-project/lango-js` compiler package.

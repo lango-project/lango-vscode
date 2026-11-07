@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4
+
+* Highlight `chain`, `then`, and the explicit `@this` receiver.
+* Support constructor signatures in class-header indentation.
+* Indent separate Promise chain clauses and callback bodies by two spaces each.
+* Update the bundled compiler to 0.1.12 for constructor signatures and Promise chain blocks.
+
 ## 0.1.3
 
 * Highlight JavaScript imports, including host global imports, and `assert`.

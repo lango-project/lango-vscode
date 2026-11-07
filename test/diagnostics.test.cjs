@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { rangeFor, severityFor } = require("../src/diagnostics.cjs");
+const configuration = require("../language-configuration.json");
 
 const vscode = {
     Range: class Range {
@@ -18,4 +19,74 @@ test("maps one-based Lango spans to zero-based VS Code ranges", () => {
     );
     assert.equal(severityFor(vscode, "error"), vscode.DiagnosticSeverity.Error);
     assert.equal(severityFor(vscode, "warning"), vscode.DiagnosticSeverity.Warning);
+});
+
+test("class headers indent with constructor signatures, inheritance and exports", () => {
+    const increase = new RegExp(configuration.indentationRules.increaseIndentPattern);
+    for (const header of ["class Kelle(args, margs)", "class Empty()", "class Child(value = defaults()) : Parent", "export class Public(value)", "class Legacy"])
+        assert.ok(increase.test(header), header);
+    assert.equal(increase.test("value = object.className"), false);
+});
+
+test("chain headers and callback clauses indent while continuations dedent", () => {
+    const increase = new RegExp(configuration.indentationRules.increaseIndentPattern);
+    const decrease = new RegExp(configuration.indentationRules.decreaseIndentPattern);
+    for (const line of ["chain fetch(url) then(response)", "return chain fetch(url) then(response)", "pending = chain fetch(url) catch(error)", "@pending = chain fetch(url) then(response)", "chain close() finally", "then(data)", "catch(error)", "finally"])
+        assert.ok(increase.test(line), line);
+    for (const line of ["then(data)", "catch(error)", "finally"])
+        assert.ok(decrease.test(line), line);
+    assert.equal(increase.test('println("chain")'), false);
+    assert.equal(decrease.test("pending.then(handler)"), false);
+});
+
+
+test("separate chain clauses and bodies enter with two additional spaces", () => {
+    const rules = configuration.onEnterRules;
+    const actionFor = line => rules.find(rule => new RegExp(rule.beforeText).test(line))?.action;
+    for (const line of ["    return chain fetch(url)", "    pending = chain fetch(url)", "    @pending = chain fetch(url)", "    chain fetch(url)", "      then(response)", "      catch(error)", "      finally", "          then(value)"])
+        assert.deepEqual(actionFor(line), { indent: "none", appendText: "  " }, line);
+    assert.equal(actionFor("    return chain fetch(url) then(response)"), undefined);
+    assert.equal(actionFor("    finally"), undefined);
+});
+
+
+test("highlighting includes Promise clauses and the explicit receiver", () => {
+    const grammar = require("../syntaxes/lango.tmLanguage.json");
+    const keywords = new RegExp(grammar.repository.keywords.patterns[0].match);
+    for (const keyword of ["chain", "then", "catch", "finally", "capture", "context", "assert"])
+        assert.ok(keywords.test(keyword), keyword);
+    const receiver = grammar.patterns.find(pattern => pattern.name === "variable.language.this.lango");
+    assert.ok(new RegExp(receiver.match).test("@this"));
+});
+
+test("bundled compiler diagnoses and formats current constructor and chain syntax", async () => {
+    const { diagnose, formatSource } = await import("@lango-project/lango-js");
+    const source = `import js global Promise
+
+export class Counter(initial)
+    methods
+        run()
+        current()
+
+Counter(initial)
+    @value = initial
+
+Counter:run()
+    return chain Promise/resolve(1)
+      then(amount)
+        @value = @value + amount
+        return current()
+      catch(error)
+        context log
+        log.err(error)
+        throw error
+      finally
+        context log
+        log.debug("Finished")
+
+Counter:current()
+    return @value
+`;
+    assert.deepEqual(diagnose(source, "counter.lango"), []);
+    assert.equal(formatSource(source, "counter.lango"), source);
 });
