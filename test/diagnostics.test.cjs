@@ -104,3 +104,35 @@ Counter:current()
     assert.deepEqual(diagnose(source, "counter.lango"), []);
     assert.equal(formatSource(source, "counter.lango"), source);
 });
+
+test("bundled compiler accepts accessors, preserves formatting and diagnoses incorrect access", async () => {
+    const { diagnose, formatSource } = await import("@lango-project/lango-js");
+    const source = `export main(args)
+
+class Box(initial)
+    properties
+        value?
+        value!
+
+Box(initial)
+    @value = initial
+
+Box:value?
+    return @value
+
+Box:value!(value)
+    @value = value
+
+main(args)
+    box = new Box(0)
+    box.value! = 333
+    return "Value: \${box.value?}"
+`;
+    assert.deepEqual(diagnose(source, "accessors.lango"), []);
+    assert.equal(formatSource(source, "accessors.lango"), source);
+    for (const invalid of ["box.value? = 333", "box.value = 333"]) {
+        const errors = diagnose(source.replace("box.value! = 333", invalid), "accessors.lango");
+        assert.equal(errors[0]?.code, "LNG1274", invalid);
+        assert.doesNotMatch(errors[0].message, /__lango_(get|set)__/);
+    }
+});

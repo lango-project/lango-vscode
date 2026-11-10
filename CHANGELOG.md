@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5
+
+* Highlight explicit getter/setter markers and indent accessor declarations.
+* Bundle compiler 0.1.15 for accessor diagnostics and formatting.
+* Test valid accessor syntax, marker preservation, and incorrect reads/writes.
+
 ## 0.1.4
 
 * Highlight `chain`, `then`, and the explicit `@this` receiver.

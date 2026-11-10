@@ -10,9 +10,8 @@ The bundled compiler handles diagnostics and formatting for these forms.
 
 Explicit accessors such as `Box:value?`, `Box:value!(value)`,
 `box.value?` and `box.value! = value` have syntax highlighting and declaration
-indentation support. Accessor diagnostics and formatting require a compiler
-release containing this syntax: update the compiler dependency after publication
-and rebuild the VSIX to include it.
+indentation support. The bundled compiler (0.1.15 or newer) also diagnoses
+incorrect accessor reads/writes and preserves the markers during formatting.
 
 ## Development
 
