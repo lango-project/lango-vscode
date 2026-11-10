@@ -28,6 +28,20 @@ test("class headers indent with constructor signatures, inheritance and exports"
     assert.equal(increase.test("value = object.className"), false);
 });
 
+test("accessor declarations indent and markers receive their own highlighting", () => {
+    const increase = new RegExp(configuration.indentationRules.increaseIndentPattern);
+    for (const line of ["Box:value?", "Box:value!(value)", "Price:$amount!($value)", "Box:display-name?"])
+        assert.ok(increase.test(line), line);
+    for (const line of ["    box.value! = 3", "    return box.value?", "        value?", "    x != 3", "    box?.value"])
+        assert.equal(increase.test(line), false, line);
+    const grammar = require("../syntaxes/lango.tmLanguage.json");
+    const patterns = grammar.repository.accessors.patterns.map(pattern => new RegExp(pattern.match));
+    for (const line of ["Box:value?", "Box:value!(value)", "@value?", "box.$amount! = 3", "box.display-name?", "        value!"])
+        assert.ok(patterns.some(pattern => pattern.test(line)), line);
+    for (const line of ["box?.value", "box.value != 3", "!box.value"])
+        assert.equal(patterns.some(pattern => pattern.test(line)), false, line);
+});
+
 test("chain headers and callback clauses indent while continuations dedent", () => {
     const increase = new RegExp(configuration.indentationRules.increaseIndentPattern);
     const decrease = new RegExp(configuration.indentationRules.decreaseIndentPattern);

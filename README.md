@@ -8,6 +8,12 @@ Supports constructor signatures such as `class Counter(initial)` and Promise
 own line, two spaces inside the `chain` line; callback bodies use two more spaces.
 The bundled compiler handles diagnostics and formatting for these forms.
 
+Explicit accessors such as `Box:value?`, `Box:value!(value)`,
+`box.value?` and `box.value! = value` have syntax highlighting and declaration
+indentation support. Accessor diagnostics and formatting require a compiler
+release containing this syntax: update the compiler dependency after publication
+and rebuild the VSIX to include it.
+
 ## Development
 
 The extension uses the published `@lango-project/lango-js` compiler package.
