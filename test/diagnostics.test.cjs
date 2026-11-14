@@ -28,6 +28,32 @@ test("class headers indent with constructor signatures, inheritance and exports"
     assert.equal(increase.test("value = object.className"), false);
 });
 
+test("function declarations enter a four-space body without indenting ordinary calls", () => {
+    const increase = new RegExp(configuration.indentationRules.increaseIndentPattern);
+    const actionFor = line => configuration.onEnterRules.find(rule => new RegExp(rule.beforeText).test(line))?.action;
+    for (const line of ["home(input)", "main(args)", "get-name(input)", "Counter(initial)", "Box:describe(value)", "Box::create(value = defaults())", "home(input) # handler"])
+        assert.deepEqual(actionFor(line), { indent: "none", appendText: "    " }, line);
+    for (const line of ["    println(value)", 'println("chain")', "    context log", "export home(input)", "# home(input)"])
+        assert.equal(increase.test(line), false, line);
+});
+
+test("control blocks enter four spaces while switch labels use two", () => {
+    const actionFor = line => configuration.onEnterRules.find(rule => new RegExp(rule.beforeText).test(line))?.action;
+    for (const line of ["    if ready", "    if !is_string(input.name)", "        if x > 0 # nested", "      else", "    for values as value", "    loop while ready", "    try", "    catch error", "      case 1", "    properties", "    methods"])
+        assert.deepEqual(actionFor(line), { indent: "none", appendText: "    " }, line);
+    assert.deepEqual(actionFor("    switch value"), { indent: "none", appendText: "  " });
+    for (const line of ["    println(input)", "    context log", "    # if ready", '    text = "if ready"', "    options = {"])
+        assert.equal(actionFor(line), undefined, line);
+});
+
+test("Lango Enter inserts a line and does not accept word-based suggestions", () => {
+    const defaults = require("../package.json").contributes.configurationDefaults["[lango]"];
+    assert.equal(defaults["editor.wordBasedSuggestions"], "off");
+    assert.equal(defaults["editor.acceptSuggestionOnEnter"], "off");
+    assert.equal(defaults["editor.detectIndentation"], false);
+    assert.equal(defaults["editor.tabSize"], 4);
+});
+
 test("accessor declarations indent and markers receive their own highlighting", () => {
     const increase = new RegExp(configuration.indentationRules.increaseIndentPattern);
     for (const line of ["Box:value?", "Box:value!(value)", "Price:$amount!($value)", "Box:display-name?"])

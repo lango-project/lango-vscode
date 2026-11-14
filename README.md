@@ -13,6 +13,15 @@ Explicit accessors such as `Box:value?`, `Box:value!(value)`,
 indentation support. The bundled compiler (0.1.15 or newer) also diagnoses
 incorrect accessor reads/writes and preserves the markers during formatting.
 
+## Editing defaults
+
+Enter starts function and control-block bodies with four additional spaces.
+Switch labels and Promise chain clauses use two spaces. Lango files default to
+four-space indentation with automatic indentation detection disabled. Enter does
+not accept completion suggestions, and word-based suggestions are disabled so
+ordinary identifiers are not replaced while starting a new line. These settings
+apply only to Lango and can be overridden in VS Code settings.
+
 ## Development
 
 The extension uses the published `@lango-project/lango-js` compiler package.

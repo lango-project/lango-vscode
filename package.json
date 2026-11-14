@@ -2,7 +2,7 @@
   "name": "lango-vscode",
   "displayName": "Lango",
   "description": "Language support for Lango files.",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "publisher": "lango-project",
   "private": true,
   "license": "Apache-2.0",
@@ -56,7 +56,17 @@
         "command": "lango.test",
         "title": "Lango: Test"
       }
-    ]
+    ],
+    "configurationDefaults": {
+      "[lango]": {
+        "editor.wordBasedSuggestions": "off",
+        "editor.acceptSuggestionOnEnter": "off",
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.detectIndentation": false,
+        "editor.autoIndent": "full"
+      }
+    }
   },
   "scripts": {
     "test": "node --test test/**/*.test.cjs",

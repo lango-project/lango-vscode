@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.6
+
+* Keep Enter for inserting new lines and disable word-based suggestions in Lango files.
+* Indent top-level function and method bodies by four spaces.
+* Set explicit block indentation, retaining two-space switch and Promise clauses.
+* Use four-space indentation defaults without automatic indentation detection.
+
 ## 0.1.5
 
 * Highlight explicit getter/setter markers and indent accessor declarations.
