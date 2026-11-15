@@ -162,3 +162,71 @@ main(args)
         assert.doesNotMatch(errors[0].message, /__lango_(get|set)__/);
     }
 });
+
+test("multiline array openings indent and closing arrays/maps dedent", () => {
+    const increase = new RegExp(configuration.indentationRules.increaseIndentPattern);
+    const decrease = new RegExp(configuration.indentationRules.decreaseIndentPattern);
+    for (const line of ["    rows = [", "    rows = [ # records", "    return [", "    setValue(\"table\", [", "        children: ["])
+        assert.ok(increase.test(line), line);
+    for (const line of ["    ]", "    ])", "        },", "    }"])
+        assert.ok(decrease.test(line), line);
+    for (const line of ["    rows = []", "    value = rows[0]", "    # rows = [", '    text = "["'])
+        assert.equal(increase.test(line), false, line);
+});
+
+test("localization and conversion calls are highlighted without matching object methods", () => {
+    const grammar = require("../syntaxes/lango.tmLanguage.json");
+    const builtin = new RegExp(grammar.repository.builtins.patterns[0].match);
+    for (const line of ['_("Hello ${name}")', 'createI18n(options)', 'formatNumber(amount)', 'formatDate(date)', 'xml2obj(xml)', '$(value)'])
+        assert.ok(builtin.test(line), line);
+    for (const line of ["object.formatNumber(value)", "module/formatDate(value)", "my-formatNumber(value)", "formatNumberSuffix(value)"])
+        assert.equal(builtin.test(line), false, line);
+});
+
+test("bundled compiler accepts multiline record arrays and hides internal phase names", async () => {
+    const { diagnose, formatSource } = await import("@lango-project/lango-js");
+    const source = `export fill(input)
+
+fill(input)
+    rows = [
+        {
+            givenName: "Savas"
+            familyName: "Alparslan"
+        },
+        {
+            givenName: "Ada"
+            familyName: "Lovelace"
+        }
+    ]
+    return rows
+`;
+    assert.deepEqual(diagnose(source, "table.lango"), []);
+    assert.equal(formatSource(source, "table.lango"), source);
+    const errors = diagnose("main(args)\n    value = ???\n", "invalid.lango");
+    assert.ok(errors.length > 0);
+    for (const error of errors)
+        assert.doesNotMatch(error.message, /Faz|Phase/i);
+});
+
+test("bundled compiler supports scoped translation, formatting and readonly verbose logging", async () => {
+    const { diagnose, formatSource } = await import("@lango-project/lango-js");
+    const source = `export main(args)
+
+main(args)
+    context log
+    context i18n = createI18n({
+        locale: "tr-TR"
+        timeZone: "Europe/Istanbul"
+    })
+    name = "Ada"
+    if log.verbose?
+        log.debug(_("Hello \${name}"))
+    return {
+        message: _("Hello \${name}")
+        number: formatNumber($1234.5)
+        date: formatDate("2026-11-10T00:00:00Z")
+    }
+`;
+    assert.deepEqual(diagnose(source, "localized.lango"), []);
+    assert.equal(formatSource(source, "localized.lango"), source);
+});

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.7
+
+* Bundle compiler 0.1.17 for multiline record arrays, scoped localization and verbose logging.
+* Indent multiline array openings and dedent closing array/map delimiters.
+* Highlight translation, locale formatting, XML parsing and Decimal conversion calls.
+* Verify current diagnostics and formatting, including the removal of internal phase names.
+
 ## 0.1.6
 
 * Keep Enter for inserting new lines and disable word-based suggestions in Lango files.

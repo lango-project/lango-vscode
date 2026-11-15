@@ -2,7 +2,7 @@
   "name": "lango-vscode",
   "displayName": "Lango",
   "description": "Language support for Lango files.",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "publisher": "lango-project",
   "private": true,
   "license": "Apache-2.0",
@@ -73,7 +73,7 @@
     "package:vsix": "vsce package"
   },
   "dependencies": {
-    "@lango-project/lango-js": "^0.1.15"
+    "@lango-project/lango-js": "^0.1.17"
   },
   "devDependencies": {
     "@vscode/vsce": "^3.9.2"

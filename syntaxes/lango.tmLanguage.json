@@ -8,6 +8,7 @@
     { "include": "#braces" },
     { "include": "#numbers" },
     { "include": "#keywords" },
+    { "include": "#builtins" },
     { "match": "\\b(?:true|false|null)\\b", "name": "constant.language.lango" },
     { "match": "(?<!@)@this\\b", "name": "variable.language.this.lango" },
     { "match": "@@?\\$?[A-Za-z_]\\w*(?:-[A-Za-z_]\\w*)*", "name": "variable.other.property.lango" },
@@ -95,6 +96,9 @@
     },
     "numbers": {
       "patterns": [{ "match": "\\b(?:0x[0-9a-fA-F]+|\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\b", "name": "constant.numeric.lango" }]
+    },
+    "builtins": {
+      "patterns": [{ "match": "(?<![\\w./:@-])(?:createI18n|formatNumber|formatDate|xml2obj|_|\\$)(?=\\s*\\()", "name": "support.function.builtin.lango" }]
     },
     "keywords": {
       "patterns": [{ "match": "\\b(?:chain|then|export|global|class|properties|methods|static|enum|return|if|else|switch|case|loop|while|until|for|as|alias|break|continue|try|catch|finally|throw|capture|context|test|assert|import|from|new|and|or|not|in)\\b", "name": "keyword.control.lango" }]

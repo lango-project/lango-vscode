@@ -39,8 +39,8 @@
     }
   ],
   "indentationRules": {
-    "increaseIndentPattern": "^(?:[A-Za-z_]\\w*(?:-[A-Za-z_]\\w*)*(?::{1,2}\\$?[A-Za-z_]\\w*(?:-[A-Za-z_]\\w*)*)?)\\([ \\t]*(?:\\$?[A-Za-z_]\\w*.*)?\\)\\s*(?:#.*)?$|^\\s*(?:[A-Za-z_]\\w*:\\$?[A-Za-z_]\\w*(?:-[A-Za-z_]\\w*)*(?:\\?|!\\([^)]*\\))|(?:(?:return|@{0,2}\\$?[A-Za-z_]\\w*(?:\\.\\$?[A-Za-z_]\\w*)*\\s*=)\\s+)?chain\\s+.+\\s+(?:(?:then|catch)\\(.*\\)|finally)|(?:then|catch)\\(.*\\)|(?:if|for)\\b.*|else|switch(?:\\s+.*)?|case\\s+.*|loop(?:\\s+(?:while|until)\\s+.*)?|try|catch\\s+[A-Za-z_]\\w*|finally|(?:export\\s+)?class\\s+[A-Za-z_]\\w*(?:\\(.*\\))?(?:\\s*:\\s*[A-Za-z_]\\w*)?|test(?:\\s+\\\"[^\\\"]*\\\")?|return\\s+\\([^)]*\\)|[A-Za-z_]\\w*\\s*=\\s*\\([^)]*\\)|.*\\(\\([^)]*\\)$|.*,\\s*\\([^)]*\\)$|.*\\{\\s*)$|^\\s*(?:properties|methods|static|enum)\\s*$",
-    "decreaseIndentPattern": "^\\s*(?:then\\(|case\\b|catch\\b|finally\\b)"
+    "increaseIndentPattern": "^(?:[A-Za-z_]\\w*(?:-[A-Za-z_]\\w*)*(?::{1,2}\\$?[A-Za-z_]\\w*(?:-[A-Za-z_]\\w*)*)?)\\([ \\t]*(?:\\$?[A-Za-z_]\\w*.*)?\\)\\s*(?:#.*)?$|^\\s*(?:[A-Za-z_]\\w*:\\$?[A-Za-z_]\\w*(?:-[A-Za-z_]\\w*)*(?:\\?|!\\([^)]*\\))|(?:(?:return|@{0,2}\\$?[A-Za-z_]\\w*(?:\\.\\$?[A-Za-z_]\\w*)*\\s*=)\\s+)?chain\\s+.+\\s+(?:(?:then|catch)\\(.*\\)|finally)|(?:then|catch)\\(.*\\)|(?:if|for)\\b.*|else|switch(?:\\s+.*)?|case\\s+.*|loop(?:\\s+(?:while|until)\\s+.*)?|try|catch\\s+[A-Za-z_]\\w*|finally|(?:export\\s+)?class\\s+[A-Za-z_]\\w*(?:\\(.*\\))?(?:\\s*:\\s*[A-Za-z_]\\w*)?|test(?:\\s+\\\"[^\\\"]*\\\")?|return\\s+\\([^)]*\\)|[A-Za-z_]\\w*\\s*=\\s*\\([^)]*\\)|.*\\(\\([^)]*\\)$|.*,\\s*\\([^)]*\\)$|.*\\{\\s*)$|^\\s*(?:properties|methods|static|enum)\\s*$|^\\s*[^#\\n]*\\[\\s*(?:#.*)?$",
+    "decreaseIndentPattern": "^\\s*(?:then\\(|case\\b|catch\\b|finally\\b)|^\\s*[\\]}]"
   },
   "onEnterRules": [
     {
